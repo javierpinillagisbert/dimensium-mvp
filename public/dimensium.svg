@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="a" x1="24" y1="18" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7ae7ff"/>
+      <stop offset=".48" stop-color="#7b8cff"/>
+      <stop offset="1" stop-color="#b978ff"/>
+    </linearGradient>
+    <linearGradient id="b" x1="36" y1="23" x2="93" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d9fbff" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#72dcff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#9d88ff" stop-opacity=".85"/>
+    </linearGradient>
+    <radialGradient id="c" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#fff8d8"/>
+      <stop offset=".42" stop-color="#f3cf77"/>
+      <stop offset="1" stop-color="#f3cf77" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="g" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 .42 0 0 0 0 .76 0 0 0 0 1 0 0 0 .88 0" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#050713"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#72dcff" stroke-opacity=".16"/>
+  <path d="M14 64c12-12 88-12 100 0-12 12-88 12-100 0Z" fill="none" stroke="#f3cf77" stroke-opacity=".58" stroke-width="1.5"/>
+  <path d="M64 12v104M12 64h104" stroke="#d8eaff" stroke-opacity=".28" stroke-dasharray="3 8"/>
+  <path d="M40 19 88 37v66L40 109Z" fill="#72dcff" fill-opacity=".10" stroke="url(#b)" stroke-width="5" stroke-linejoin="round" filter="url(#g)"/>
+  <path d="M49 35 78 46v38L49 93Z" fill="#9d88ff" fill-opacity=".08" stroke="url(#a)" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M40 19 49 35M88 37 78 46M88 103 78 84M40 109 49 93" stroke="#eaf7ff" stroke-opacity=".42"/>
+  <circle cx="64" cy="64" r="10" fill="url(#c)"/>
+  <circle cx="64" cy="64" r="3.8" fill="#fff4c7"/>
+</svg>
