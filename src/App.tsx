@@ -25,6 +25,7 @@ const scenes = {
  'touch-lab': lazy(()=>import('./components/scenes/TouchLabScene').then(m=>({default:m.TouchLabScene}))),
  'free-lab': lazy(()=>import('./components/scenes/FreeLabScene').then(m=>({default:m.FreeLabScene}))),
 };
+const ShapeWorkshop = lazy(()=>import('./workshop/ShapeWorkshop'));
 type Saved = { language:Language; lastLesson?:string; checked:string[] };
 function readSaved():Saved {
  try {
@@ -128,8 +129,8 @@ function Learn({lang,id,saved,onPass}:{lang:Language;id:string;saved:Saved;onPas
  <nav className="m-lesson-nav" aria-label={t.yourPath}>{position>0?<a className="m-button m-secondary" href={getHref(lang,'learn',lessonIds[position-1])}>{t.prev}</a>:<a className="m-button m-secondary" href={getHref(lang,'home')}>{t.home}</a>}<span>{position+1}/{lessonIds.length}</span><a className="m-button m-primary" href={position===lessonIds.length-1?getHref(lang,'home'):getHref(lang,'learn',lessonIds[position+1])}>{position===lessonIds.length-1?t.finish:t.next}<Symbol name="arrow"/></a></nav></div></div>;
 }
 function Lab({lang,id,saved}:{lang:Language;id:string;saved:Saved}){
- const t=copy[lang],meta=getScenes(lang).find(x=>x.id===id)!;
- return <div className="m-lab"><header className="m-page-intro"><p className="m-eyebrow">{t.lab}</p><h1 id="page-title" tabIndex={-1}>{t.labTitle}</h1><p>{t.labDescription}</p><a className="m-text-link" href={getHref(lang,'learn',saved.lastLesson||lessonIds[0])}>{t.backLearn}</a></header><nav className="m-lab-choices" aria-label={t.lab}>{labIds.map((lab,i)=><a key={lab} href={getHref(lang,'lab',lab)} className={'m-lab-choice '+(id===lab?'selected':'')} aria-current={id===lab?'page':undefined}><Symbol name={i===0?'space':'lab'}/><div><strong>{titleById[lab][lang]}</strong><p>{i===0?t.shapeDesc:t.advancedDesc}</p></div></a>)}</nav><Experiment lang={lang} meta={meta}/></div>;
+ const t=copy[lang],meta=getScenes(lang).find(x=>x.id===id);
+ return <div className={'m-lab'+(id==='custom-lab'?' m-lab-workshop':'')}><header className="m-page-intro"><p className="m-eyebrow">{id==='custom-lab'?t.workshopEyebrow:t.lab}</p><h1 id="page-title" tabIndex={-1}>{id==='custom-lab'?t.workshopTitle:t.labTitle}</h1><p>{id==='custom-lab'?t.customDesc:t.labDescription}</p><a className="m-text-link" href={getHref(lang,'learn',saved.lastLesson||lessonIds[0])}>{t.backLearn}</a></header><nav className="m-lab-choices m-lab-choices-three" aria-label={t.lab}>{labIds.map((lab,i)=><a key={lab} href={getHref(lang,'lab',lab)} className={'m-lab-choice '+(id===lab?'selected':'')} aria-current={id===lab?'page':undefined}><Symbol name={i===0?'space':i===1?'lab':'extra'}/><div><strong>{titleById[lab][lang]}</strong><p>{i===0?t.shapeDesc:i===1?t.advancedDesc:t.customDesc}</p></div></a>)}</nav>{id==='custom-lab'?<SceneError lang={lang} key="custom-lab" fallback={<p>{t.customDesc}</p>}><Suspense fallback={<div className="m-loading" role="status">{t.sceneLoading}</div>}><ShapeWorkshop lang={lang}/></Suspense></SceneError>:meta&&<Experiment lang={lang} meta={meta}/>}</div>;
 }
 function Library({lang,saved}:{lang:Language;saved:Saved}){
  const t=copy[lang]; const librarySources=[

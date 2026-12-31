@@ -115,3 +115,17 @@ body{background:var(--museum-bg);color:var(--museum-text)}
   .m-exhibit-header .m-eyebrow { font-size: .68rem; letter-spacing: .06em; }
   .m-exhibit-header b { font-size: .85rem; padding: 4px 8px; }
 }
+
+.m-lab-choices-three{grid-template-columns:repeat(3,minmax(0,1fr))}.m-lab-choices-three .m-lab-choice{align-items:flex-start}.m-lab-choices-three .m-lab-choice p{margin-top:3px}
+@media(max-width:760px){.m-lab-choices-three{grid-template-columns:1fr}.m-lab-choices-three .m-lab-choice{align-items:center}}
+.m-lab-workshop .m-page-intro{gap:7px;margin-bottom:16px}
+.m-lab-workshop .m-page-intro h1{font-size:clamp(1.8rem,3.8vw,3rem)}
+.m-lab-workshop .m-lab-choices{margin-bottom:14px}
+/* Three compact lab tabs on phones keep the experiment near the top. */
+@media(max-width:760px){
+  .m-lab-choices-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .m-lab-choices-three .m-lab-choice{flex-direction:column;justify-content:center;text-align:center;padding:9px 5px;gap:6px;min-height:84px;position:relative}
+  .m-lab-choices-three .m-lab-choice .m-symbol{width:26px;height:26px}
+  .m-lab-choices-three .m-lab-choice strong{font-size:.77rem;line-height:1.28;display:block;overflow-wrap:anywhere}
+  .m-lab-choices-three .m-lab-choice p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
