@@ -4,6 +4,7 @@ import { I18nProvider, type Language } from './i18n';
 import { getScenes } from './data/scenes';
 import type { SceneMeta } from './types/scene';
 import { DimensiumMark } from './components/DimensiumLogo';
+import { HomePortal } from './museum/HomePortal';
 import { chapters, checks, copy, getChapter, getHref, key, labIds, lessonIds, parseRoute, titleById } from './museum/content';
 import type { Area, Route } from './museum/content';
 import { terms } from './components/GlossaryDrawer';
@@ -68,7 +69,7 @@ function Cube({dimension}:{dimension:number}){
  </svg>;
 }
 function Home({lang,saved}:{lang:Language;saved:Saved}){
- const t=copy[lang]; const [dimension,setDimension]=useState(3);
+ const t=copy[lang]; const [dimension,setDimension]=useState<number | null>(null); const [portalPaused,setPortalPaused]=useState(false);
  return <><section className="m-hero">
    <div className="m-hero-copy"><p className="m-eyebrow"><span className="m-status-dot"/>{t.heroEyebrow}</p>
    <h1 id="page-title" tabIndex={-1}>{t.heroTitle}</h1><p className="m-lead">{t.heroBody}</p>
@@ -76,9 +77,16 @@ function Home({lang,saved}:{lang:Language;saved:Saved}){
    <p className="m-note">{t.heroNote}</p>
    {saved.lastLesson&&<Progress count={saved.checked.length} lang={lang}/>}
    </div>
-   <div className="m-exhibit"><div className="m-exhibit-header"><span className="m-eyebrow">{t.heroExhibit}</span><b>{dimension}D</b></div>
-   <Cube dimension={dimension}/><p className="m-exhibit-caption">{t.heroCaption}</p><div className="m-shape-switch" role="group" aria-label={t.heroAria}>{t.heroDim.map((v,i)=><button type="button" className={dimension===i?'active':''} aria-pressed={dimension===i} key={v} onClick={()=>setDimension(i)}><span>{i}D</span>{v}</button>)}</div>
-   <p className="m-exhibit-readout" aria-live="polite">{t.heroDesc[dimension]}</p></div>
+   <div className="m-exhibit"><div className="m-exhibit-header"><span className="m-eyebrow">{t.heroExhibit}</span><b>{dimension===null?t.portalBadge:`${dimension}D`}</b></div>
+   <div className="m-exhibit-visual">{dimension===null?<HomePortal lang={lang} paused={portalPaused} onToggleMotion={()=>setPortalPaused(v=>!v)}/>:<Cube dimension={dimension}/>}</div>
+   <p className="m-exhibit-caption">{t.heroCaption}</p>
+   <div className="m-shape-switch m-shape-switch-portal" role="group" aria-label={t.heroAria}>
+    <button type="button" className={dimension===null?'active':''} aria-pressed={dimension===null} onClick={()=>setDimension(null)}>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="m6 3 12 4v14L6 19z"/><path d="m9 7 6 2v8l-6-1z"/><path d="M6 3l3 4m9 0-3 2M18 21l-3-4M6 19l3-3"/></svg>{t.portalTab}
+    </button>
+    {t.heroDim.map((v,i)=><button type="button" className={dimension===i?'active':''} aria-pressed={dimension===i} key={i} onClick={()=>setDimension(i)}><span>{i}D</span>{v}</button>)}
+   </div>
+   <p className="m-exhibit-readout" aria-live="polite">{dimension===null?t.portalDesc:t.heroDesc[dimension]}</p></div>
   </section>
   <section className="m-journey" aria-labelledby="journey-title"><div className="m-section-head"><div><p className="m-eyebrow">{t.journey}</p><h2 id="journey-title">{t.journeyTitle}</h2><p>{t.journeyBody}</p></div><span className="m-numeric">{saved.checked.length}/{lessonIds.length} {t.checked}</span></div>
    <div className="m-chapters">{chapters.map((c,index)=>{const checked=c.lessons.filter(id=>saved.checked.includes(id)).length;return <a key={c.id} href={getHref(lang,'learn',c.lessons[0])} className="m-chapter" style={{'--chapter-color':c.color} as CSSProperties}><div className="m-chapter-top"><div className="m-chapter-icon"><Symbol name={c.icon}/></div><span className="m-chapter-no">{String(index+1).padStart(2,'0')}</span></div><div className="m-chapter-range">{c.range[lang]}</div><h3>{c.title[lang]}</h3><p>{c.description[lang]}</p><div className="m-chapter-footer"><span>{checked}/{c.lessons.length} {t.checked}</span><Symbol name="arrow"/></div></a>})}</div>

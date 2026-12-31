@@ -35,3 +35,83 @@ body{background:var(--museum-bg);color:var(--museum-text)}
 @media(prefers-reduced-motion:reduce){.museum-app *, .museum-app *::before,.museum-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .museum-app .three-stage::after,.museum-app .space-wrap::before,.museum-app .shadow-wrap::before,.museum-app .tactile-lab-wrap::before,.museum-app .free-lab-wrap::before{content:none!important}
 .museum-app .flatland-wrap::before,.museum-app .compact-wrap::before,.museum-app .string-brane-wrap::before,.museum-app .touch-lab-wrap::before{content:none!important}
+
+/* An original Dimensium portal, upgraded inside the existing first exhibit.
+   CSS perspective preserves the mark without loading a 3D engine on Home. */
+.m-exhibit-visual { height: clamp(292px, 28vw, 326px); min-width: 0; }
+.m-exhibit-visual .m-hero-diagram { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
+.m-portal { min-width: 0; height: 100%; display: flex; flex-direction: column; }
+.m-portal-stage {
+  --portal-x: 0deg; --portal-y: 0deg; --portal-glow-x: 50%; --portal-glow-y: 45%;
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  width: 100%; flex: 1; min-height: 0;
+  padding: 8px; border-radius: 15px; cursor: grab; user-select: none;
+  background:
+    radial-gradient(ellipse at var(--portal-glow-x) var(--portal-glow-y), #556ca23d 0%, #14253c99 46%, transparent 76%),
+    linear-gradient(135deg, #0c1729, #15233b);
+  overflow: hidden;
+}
+.m-portal-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(#6983a813 1px, transparent 1px), linear-gradient(90deg, #6983a813 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 4%, transparent 74%);
+}
+.m-portal-stage:active { cursor: grabbing; }
+.m-portal-stage:focus-visible { outline: 3px solid #a6e8f4; outline-offset: 3px; }
+.m-portal-stage .dimensium-logo--hero {
+  width: 100%; margin: 0; padding: 0; gap: 5px;
+  border: 0; background: none; box-shadow: none; border-radius: 0;
+}
+.m-portal-stage .dimensium-mark {
+  width: clamp(140px, 16vw, 182px); height: clamp(140px, 16vw, 182px);
+  transform: perspective(520px) rotateX(var(--portal-x)) rotateY(var(--portal-y));
+  transform-origin: center; transform-box: border-box;
+  transition: transform .18s ease-out; touch-action: none;
+  filter: drop-shadow(0 0 17px #76adfa45);
+  will-change: transform;
+}
+.m-portal-stage:active .dimensium-mark { transition: none; }
+.m-portal-stage .dimensium-wordmark { justify-content: center; gap: .22em; letter-spacing: .16em; font-size: clamp(18px, 2.3vw, 30px); }
+.m-portal-stage .dimensium-logo__text { gap: 5px; }
+.m-portal-stage .dimensium-logo__tagline { color: #b7c8e8; font-size: .66rem; letter-spacing: .19em; }
+.m-portal-stage .dimensium-mark__orbit { transform-origin: center; transform-box: view-box; animation: m-portal-orbit 18s linear infinite; }
+.m-portal-stage .dimensium-mark__core { transform-origin: center; transform-box: view-box; animation: m-portal-core 5s ease-in-out infinite; }
+.m-portal-paused .m-portal-stage .dimensium-mark__orbit,
+.m-portal-paused .m-portal-stage .dimensium-mark__core { animation-play-state: paused; }
+@keyframes m-portal-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes m-portal-core { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+.m-portal-controls { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding-top: 6px; min-height: 46px; }
+.m-portal-hint { color: #b9c9df; font-size: .79rem; line-height: 1.35; }
+.m-portal-buttons { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+.m-portal-buttons button { min-height: 44px; min-width: 44px; padding: 5px 8px; display: inline-flex; gap: 5px; align-items: center; justify-content: center; background: #152339; border: 1px solid #435b77; color: #c4e3ed; border-radius: 8px; font-size: .77rem; }
+.m-portal-buttons button:hover { border-color: #9bdde9; background: #21374b; }
+.m-portal-buttons svg { width: 16px; height: 16px; flex-shrink: 0; }
+.m-shape-switch-portal { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.m-shape-switch-portal button { min-height: 48px; }
+.m-shape-switch-portal button svg { width: 20px; height: 20px; }
+.m-exhibit .m-exhibit-caption { font-size: .87rem; }
+@media(max-width: 760px) {
+  .m-exhibit-visual { height: 284px; }
+  .m-portal-stage .dimensium-mark { width: 154px; height: 154px; }
+  .m-portal-stage .dimensium-wordmark { font-size: clamp(17px, 4.8vw, 25px); }
+}
+@media(max-width: 400px) {
+  .m-exhibit-visual { height: 270px; }
+  .m-portal-stage .dimensium-mark { width: 140px; height: 140px; }
+  .m-portal-stage .dimensium-logo__tagline { font-size: .62rem; letter-spacing: .1em; }
+  .m-portal-buttons button { padding: 5px 6px; }
+  .m-portal-hint { font-size: .75rem; }
+  .m-shape-switch-portal { gap: 4px; }
+  .m-shape-switch-portal button { padding-inline: 1px; font-size: .69rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .m-portal-stage .dimensium-mark__orbit, .m-portal-stage .dimensium-mark__core { animation: none !important; }
+  .m-portal-stage .dimensium-mark { transition: none !important; }
+  .m-portal-buttons .m-portal-motion { display: none; }
+}
+.m-exhibit-header b { white-space: nowrap; flex-shrink: 0; }
+@media(max-width: 400px) {
+  .m-exhibit-header .m-eyebrow { font-size: .68rem; letter-spacing: .06em; }
+  .m-exhibit-header b { font-size: .85rem; padding: 4px 8px; }
+}
