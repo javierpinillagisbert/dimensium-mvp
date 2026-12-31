@@ -1,6 +1,6 @@
 import { useLanguage, type Language } from '../i18n';
 
-const terms: Record<Language, Array<{ term: string; definition: string }>> = {
+export const terms: Record<Language, Array<{ term: string; definition: string }>> = {
   es: [
     { term: 'Dimensión', definition: 'Una dirección o coordenada que permite describir cambio, posición o libertad de movimiento.' },
     { term: 'Corte', definition: 'Lo que un mundo de menos dimensiones percibe cuando un objeto de más dimensiones atraviesa su realidad.' },

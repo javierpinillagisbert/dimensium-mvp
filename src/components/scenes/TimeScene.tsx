@@ -3,33 +3,20 @@ import type { SceneMeta } from '../../types/scene';
 import { SceneShell } from '../SceneShell';
 import { useLanguage } from '../../i18n';
 
-interface TimeSceneProps { meta: SceneMeta; }
-
-export function TimeScene({ meta }: TimeSceneProps) {
-  const { language } = useLanguage();
-  const [time, setTime] = useState(42);
-  const [showTrail, setShowTrail] = useState(false);
-  const x = 130 + time * 4.6;
-  const y = 254 - Math.sin((time / 100) * Math.PI) * 80;
-  const snapshots = [0,14,28,42,56,70,84,100].map((value) => ({ value, sx: 130 + value * 4.6, sy: 254 - Math.sin((value/100)*Math.PI)*80 }));
-  const copy = language === 'es'
-    ? { before: 'antes', after: 'después', move: 'Mueve el tiempo', trail: 'La historia completa forma una trayectoria', time: 'Tiempo', one: 'Ver un instante', full: 'Ver trayectoria completa', aria: 'Un objeto atravesando el tiempo y dejando una trayectoria', textTrail: 'Al ver muchos instantes juntos, el movimiento se convierte en una forma: una trayectoria en el espacio-tiempo.', text: 'Normalmente ves un objeto en un instante. Mueve el tiempo para observar cómo cambia su posición.' }
-    : { before: 'before', after: 'after', move: 'Move time', trail: 'The complete history forms a trajectory', time: 'Time', one: 'Show one instant', full: 'Show complete trajectory', aria: 'An object crossing time and leaving a trajectory', textTrail: 'When many instants are seen together, movement becomes a shape: a trajectory in spacetime.', text: 'Normally you see an object in one instant. Move time to observe how its position changes.' };
-  const text = showTrail ? copy.textTrail : copy.text;
-  const visual = (
-    <div className="time-wrap">
-      <svg className="dimension-svg" viewBox="0 0 720 420" role="img" aria-label={copy.aria}>
-        <defs><linearGradient id="timePathGradient" x1="0" x2="1"><stop offset="0%" stopColor="#9d88ff" stopOpacity="0.18" /><stop offset="55%" stopColor="#72dcff" stopOpacity="0.82" /><stop offset="100%" stopColor="#f3cf77" stopOpacity="0.3" /></linearGradient></defs>
-        <path d="M130 254 C 230 70, 490 70, 590 254" className="time-path" />
-        <line x1="104" x2="618" y1="306" y2="306" className="time-axis" />
-        <text x="112" y="335" className="time-label">{copy.before}</text><text x="608" y="335" className="time-label">{copy.after}</text>
-        {showTrail && snapshots.map((snapshot,index)=><g key={snapshot.value} className="time-snapshot" style={{opacity:0.28+index*0.07}}><circle cx={snapshot.sx} cy={snapshot.sy} r="13"/><line x1={snapshot.sx} x2={snapshot.sx} y1={snapshot.sy+16} y2="306"/></g>)}
-        {showTrail && <path d="M130 254 C 230 70, 490 70, 590 254" className="time-tube" />}
-        <circle cx={x} cy={y} r="18" className="primary-point time-object" /><line x1={x} x2={x} y1={y+22} y2="306" className="time-marker" />
-        <text x="360" y="376" className="svg-hint">{showTrail ? copy.trail : copy.move}</text>
-      </svg>
-      <div className="time-controls"><label className="range-control range-control--compact"><span>{copy.time}: {time}%</span><input type="range" min="0" max="100" value={time} onChange={(event)=>setTime(Number(event.target.value))}/></label><button className="secondary-button glow-button" onClick={()=>setShowTrail((value)=>!value)}>{showTrail ? copy.one : copy.full}</button></div>
-    </div>
-  );
-  return <SceneShell meta={meta} text={text} visual={visual} />;
+// A simple one-dimensional trajectory x(t). The graph uses the same
+// function for the line, snapshots and moving marker.
+export const positionAt = (t: number) => 4 * Math.sin(Math.PI * t / 10);
+const graphPoint = (t: number) => [54 + t * 38, 200 - positionAt(t) * 32] as const;
+const track = Array.from({length:101},(_,i)=>graphPoint(i/10)).map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
+export function TimeScene({meta}:{meta:SceneMeta}) {
+ const {language}=useLanguage(),es=language==='es';const [time,setTime]=useState(4.2),[trail,setTrail]=useState(false);
+ const [x,y]=graphPoint(time), pos=positionAt(time);
+ const visual=<div className="m-geometric"><div className="m-geometric-controls" role="group" aria-label={es?'Vista de la historia del objeto':'View of the object’s history'}><button className={!trail?'active':''} aria-pressed={!trail} onClick={()=>setTrail(false)}>{es?'Un instante':'One instant'}</button><button className={trail?'active':''} aria-pressed={trail} onClick={()=>setTrail(true)}>{es?'Historia completa':'Whole history'}</button></div><svg viewBox="0 0 480 275" className="m-line-diagram" role="img" aria-label={(es?'Gráfico de posición respecto al tiempo. Tiempo ':'Position against time graph. Time ')+time.toFixed(1)+' s; x = '+pos.toFixed(2)+' m'}>
+ <g stroke="#3b516e" strokeWidth="1">{[0,1,2,3,4].map(v=><g key={v}><path d={`M54 ${200-v*32}H434`} strokeDasharray="3 5"/><text x="39" y={204-v*32} textAnchor="end" fill="#abc0d9" stroke="none" fontSize="12">{v}</text></g>)}{[0,2,4,6,8,10].map(v=><g key={v}><path d={`M${54+v*38} 57V200`} strokeDasharray="3 5"/><text x={54+v*38} y="222" textAnchor="middle" fill="#abc0d9" stroke="none" fontSize="12">{v}</text></g>)}</g>
+ <path d="M54 54V200H434" stroke="#81dae8" fill="none" strokeWidth="1.7"/><text x="54" y="38" fill="#b9dbe8" fontSize="12">{es?'Posición x (m)':'Position x (m)'}</text><text x="244" y="252" fill="#b9dbe8" textAnchor="middle" fontSize="12">{es?'Tiempo t (s)':'Time t (s)'}</text>
+ {trail&&<><path d={track} fill="none" stroke="#b5a7f2" strokeWidth="2.5"/>{[0,2,4,6,8,10].map(t=>{const [sx,sy]=graphPoint(t);return <circle key={t} cx={sx} cy={sy} r="3" fill="#b5a7f2"/>})}</>}
+ <path d={`M${x} 200V${y}H54`} fill="none" stroke="#b1e6ef" strokeDasharray="4 4" strokeOpacity=".7"/><circle cx={x} cy={y} r="13" fill="#9de4ec" fillOpacity=".15"/><circle data-current-event cx={x} cy={y} r="6" fill="#d9faff" stroke="#81dae8" strokeWidth="2"/></svg><div className="m-slider-panel"><label htmlFor="time-position">{es?'Instante t (segundos)':'Instant t (seconds)'} <output>{time.toFixed(1)} s</output></label><input id="time-position" type="range" min="0" max="10" step=".1" value={time} onChange={e=>setTime(Number(e.target.value))}/><div className="m-slider-endpoints"><span>0 s</span><button className="m-reset" onClick={()=>setTime(5)}>{es?'Ir al centro':'Go to midpoint'}</button><span>10 s</span></div><div className="m-live-result" role="status">t = {time.toFixed(1)} s · x = {pos.toFixed(2)} m</div></div></div>;
+ const desc=trail?(es?'La curva reúne los eventos de la trayectoria. Cada punto representa una posición y un instante, no una cuarta dirección espacial.':'The curve collects events along the trajectory. Each point represents a position and an instant, not a fourth spatial direction.'):(es?'Cambia t para ver el evento (cuándo y dónde). Este gráfico muestra una dirección espacial y el tiempo: un diagrama 1+1.':'Change t to see the event (when and where). This graph shows one spatial direction and time: a 1+1 diagram.');
+ const refined={...meta,mission:es?'Mueve el control temporal y alterna entre un instante y la historia completa.':'Move the time slider and switch between one instant and the whole history.',watchFor:es?'El marcador siempre coincide con la misma función de posición x(t). Cada evento tiene un dónde y un cuándo.':'The marker always matches the same position function x(t). Every event has a where and a when.'};
+ return <SceneShell meta={refined} text={desc} visual={visual}/>;
 }

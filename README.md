@@ -1,31 +1,20 @@
-# Dimensium MVP v2.7 — Scientific Integrity Edition
+# Dimensium 3.0 — Museo interactivo (preview)
 
-Última capa de calidad antes de preparar una demo presentable.
+Prototipo UX en una rama de revisión. La interfaz organiza las 12 lecciones existentes en cinco capítulos, mantiene los dos laboratorios y reúne referencias y glosario en Biblioteca. Los experimentos SVG de punto/recta, esfera/plano y espacio-tiempo están rediseñados; los demás experimentos se reutilizan en la nueva estructura.
 
-## Cambios principales
+- Navegación con rutas hash estables (ej. `/#/es/learn/flatland`), compatible con despliegue estático.
+- ES/EN y progreso local (solo se contabiliza una comprobación al elegir la respuesta correcta).
+- Separación entre geometría matemática, espacio-tiempo y teorías no confirmadas.
+- Carga diferida de simulaciones y avisos si un experimento no puede iniciarse.
+- No se utiliza cuenta, base de datos ni analítica nueva. El progreso está vinculado al navegador y al origen web; el de una preview no migra automáticamente a producción.
 
-- Nueva sala final: **Qué sabemos y qué no sabemos**.
-- Semáforo de rigor visible en cada sala: Observado, Modelo teórico, Hipótesis, Metáfora visual y Especulación.
-- Panel de integridad científica con:
-  - qué sabemos,
-  - qué no sabemos,
-  - reglas de oro,
-  - preguntas críticas,
-  - fuentes sugeridas.
-- Refuerzo de la guía para no presentar metáforas como pruebas.
-- Revisión de copy para que 5D–11D se explique como capas pedagógicas y modelos, no como mundos mágicos.
-- Todo está disponible en español e inglés.
-
-## Ejecutar
+## Ejecutar y validar
 
 ```bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run i18n:check
+pnpm run dev
 ```
 
-## Validación
-
-```bash
-npm run build
-npm run i18n:check
-```
+Antes de fusionar a producción: probar portada, navegación (atrás/adelante, URL directa, recarga), cambio de idioma y de nuevo al mismo capítulo, progreso con respuestas incorrectas/correctas, teclado y móvil. En Flatland (R=1), radios esperados para z = −1.5, −1, −0.6, 0, 0.6, 1, 1.5: sin intersección, punto, 0.8, 1, 0.8, punto, sin intersección. En el diagrama tiempo-posición, la trayectoria y el marcador comparten x(t); verificar t=0,5,10.

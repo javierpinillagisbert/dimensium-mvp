@@ -19,7 +19,7 @@ const scenesEs: SceneMeta[] = [
   },
   {
     id: 'point-line', kicker: 'Sala 1 · Libertad 1', title: 'Acabas de crear una dimensión', tag: 'metafora', stage: 'base',
-    lesson: 'Una dimensión es una libertad nueva: una posibilidad de movimiento o descripción.',
+    lesson: 'Una dimensión geométrica cuenta las coordenadas independientes necesarias para describir una posición.',
     mission: 'Arrastra el punto como si fuera un tren: solo puede avanzar o retroceder por su vía.',
     takeaway: 'Una dimensión puede entenderse como una nueva libertad de cambio.',
     bigIdea: 'Sin dirección no hay movimiento. Cuando aparece una dirección, aparece una dimensión.',
@@ -189,7 +189,7 @@ const scenesEn: SceneMeta[] = [
   },
   {
     id: 'point-line', kicker: 'Room 1 · Freedom 1', title: 'You just created a dimension', tag: 'metafora', stage: 'base',
-    lesson: 'A dimension is a new freedom: a possibility of movement or description.',
+    lesson: 'Geometric dimension counts the independent coordinates needed to describe a position.',
     mission: 'Drag the point like a train: it can only move forward or backward on its track.',
     takeaway: 'A dimension can be understood as a new freedom of change.',
     bigIdea: 'Without direction there is no movement. When a direction appears, a dimension appears.',

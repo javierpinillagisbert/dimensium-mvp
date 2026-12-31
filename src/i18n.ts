@@ -302,7 +302,7 @@ export const beyond4DContent: Record<Language, {
   es: {
     title: 'Más allá de 4D, paso a paso',
     subtitle: 'No vamos a vender dimensiones como magia. Vamos a subir una escalera mental: de una foto, a un vídeo, a posibilidades, reglas y geometrías escondidas.',
-    caution: 'Clave de rigor: desde 5D en adelante, estas pantallas son capas pedagógicas para imaginar grados de libertad. No son una prueba experimental ni una definición literal única.',
+    caution: 'Clave de rigor: las posibilidades, mapas y reglas son analogías de espacios de parámetros, no definiciones de 5D, 6D o 7D físicas. Los modelos con dimensiones extra no están confirmados experimentalmente.',
     interactionLabel: 'Elige una capa',
     changeLabel: 'Qué cambia',
     everydayLabel: 'Ejemplo cotidiano',
@@ -346,7 +346,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'possible-paths',
-        label: '5D intuitiva',
+        label: 'Posibilidades',
         title: 'No un vídeo: varios vídeos posibles',
         status: 'metafora',
         hook: 'Para imaginar una capa extra, piensa en comparar historias alternativas.',
@@ -360,7 +360,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'possibility-map',
-        label: '6D intuitiva',
+        label: 'Mapa',
         title: 'Del camino al mapa de caminos',
         status: 'metafora',
         hook: 'Si una posibilidad es una rama, muchas posibilidades forman un mapa.',
@@ -374,7 +374,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'rules',
-        label: '7D intuitiva',
+        label: 'Parámetros',
         title: 'Cambiar las reglas del juego',
         status: 'metafora',
         hook: 'A veces una dimensión adicional se entiende mejor como un parámetro que cambia el modelo.',
@@ -388,7 +388,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'hidden-geometry',
-        label: '8D–10D',
+        label: 'Compactificación',
         title: 'Geometría escondida por escala',
         status: 'hipotesis',
         hook: 'Aquí conectamos con dimensiones enrolladas: direcciones que podrían existir sin verse directamente.',
@@ -402,7 +402,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'strings-branes',
-        label: '11D',
+        label: 'Cuerdas y branas',
         title: 'Cuando aparecen cuerdas y branas',
         status: 'modelo',
         hook: 'La intuición humana ya no alcanza: necesitamos objetos matemáticos extendidos.',
@@ -419,7 +419,7 @@ export const beyond4DContent: Record<Language, {
   en: {
     title: 'Beyond 4D, step by step',
     subtitle: 'We will not sell dimensions as magic. We will climb a mental ladder: from a photo, to a video, to possibilities, rules, and hidden geometries.',
-    caution: 'Rigor key: from 5D onward, these screens are pedagogical layers for imagining degrees of freedom. They are not experimental proof or one literal universal definition.',
+    caution: 'Rigor key: possibilities, maps and rules are analogies for parameter spaces, not definitions of physical 5D, 6D or 7D. Models with extra dimensions are not experimentally confirmed.',
     interactionLabel: 'Choose a layer',
     changeLabel: 'What changes',
     everydayLabel: 'Everyday example',
@@ -463,7 +463,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'possible-paths',
-        label: 'Intuitive 5D',
+        label: 'Possibilities',
         title: 'Not one video: several possible videos',
         status: 'metafora',
         hook: 'To imagine an extra layer, think about comparing alternative stories.',
@@ -477,7 +477,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'possibility-map',
-        label: 'Intuitive 6D',
+        label: 'Map',
         title: 'From a path to a map of paths',
         status: 'metafora',
         hook: 'If one possibility is a branch, many possibilities form a map.',
@@ -491,7 +491,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'rules',
-        label: 'Intuitive 7D',
+        label: 'Parameters',
         title: 'Changing the rules of the game',
         status: 'metafora',
         hook: 'Sometimes an additional dimension is better understood as a parameter that changes the model.',
@@ -505,7 +505,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'hidden-geometry',
-        label: '8D–10D',
+        label: 'Compactification',
         title: 'Geometry hidden by scale',
         status: 'hipotesis',
         hook: 'Here we connect with rolled-up dimensions: directions that could exist without being directly visible.',
@@ -519,7 +519,7 @@ export const beyond4DContent: Record<Language, {
       },
       {
         id: 'strings-branes',
-        label: '11D',
+        label: 'Strings and branes',
         title: 'When strings and branes appear',
         status: 'modelo',
         hook: 'Human intuition no longer reaches the target: we need extended mathematical objects.',
